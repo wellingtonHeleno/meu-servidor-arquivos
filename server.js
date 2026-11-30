@@ -70,12 +70,12 @@ app.post('/upload', (req, res) => {
     
     // Se a pasta não for "Geral", cria o diretório caso não exista
     let uploadPath = UPLOAD_DIR;
-  //  if (targetFolder !== 'Geral') {
-    //    uploadPath = path.join(UPLOAD_DIR, targetFolder);
-     //   if (!fs.existsSync(uploadPath)) {
-      //      fs.mkdirSync(uploadPath, { recursive: true });
-     //   }
-   // }
+    if (targetFolder !== 'Inativo') {
+        uploadPath = path.join(UPLOAD_DIR, targetFolder);
+        if (!fs.existsSync(uploadPath)) {
+            fs.mkdirSync(uploadPath, { recursive: true });
+        }
+    }
 
 
    const ext = path.extname(uploadedFile.name).toLowerCase() || '.bin';
