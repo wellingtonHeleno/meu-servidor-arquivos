@@ -118,7 +118,12 @@
 
             files.forEach(file => {
                 // Caminho de download considera se está dentro de uma subpasta ou na raiz
-                const downloadPath = currentFolder === 'Geral' ? `/files/${file}` : `/files/${currentFolder}/${file}`;
+               // Caminho relativo para funcionar dentro de /arquivos/
+                const encodedFile = encodeURIComponent(file);
+                const encodedFolder = encodeURIComponent(currentFolder);
+                const downloadPath = currentFolder === 'Geral'
+                    ? `files/${encodedFile}`
+                    : `files/${encodedFolder}/${encodedFile}`;
 
                 const div = document.createElement('div');
                 div.className = "flex items-center justify-between py-3 hover:bg-slate-50 px-3 rounded-lg transition";
@@ -136,7 +141,7 @@
         }
 
         // Buscar estrutura de pastas do servidor
-        fetch('/api/structure')
+        fetch('api/structure')
             .then(res => res.json())
             .then(data => {
                 serverData = data;
