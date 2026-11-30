@@ -43,17 +43,14 @@ app.get('/api/structure', (req, res) => {
         // Lê as pastas principais dentro de uploads
         const items = fs.readdirSync(UPLOAD_DIR, { withFileTypes: true });
         
-        // Pasta padrão "Geral" para arquivos soltos na raiz
-        structure['Geral'] = [];
+    
 
         items.forEach(item => {
             if (item.isDirectory()) {
                 const subDirPath = path.join(UPLOAD_DIR, item.name);
                 const subFiles = fs.readdirSync(subDirPath).filter(f => !fs.statSync(path.join(subDirPath, f)).isDirectory());
                 structure[item.name] = subFiles;
-            } else {
-                structure['Geral'].push(item.name);
-            }
+            } 
         });
 
         res.json(structure);
@@ -62,23 +59,23 @@ app.get('/api/structure', (req, res) => {
     }
 });
 
-// Rota para receber o upload (agora suporta escolher a pasta)
+// Rota para receber o upload (agora suporta escolher a pasta) ok
 app.post('/upload', (req, res) => {
     if (!req.files || Object.keys(req.files).length === 0) {
         return res.status(400).send('Nenhum arquivo enviado.');
     }
 
     let uploadedFile = req.files.arquivo;
-    let targetFolder = req.body.folder || 'Geral';
+    let targetFolder = req.body.folder;
     
     // Se a pasta não for "Geral", cria o diretório caso não exista
     let uploadPath = UPLOAD_DIR;
-    if (targetFolder !== 'Geral') {
-        uploadPath = path.join(UPLOAD_DIR, targetFolder);
-        if (!fs.existsSync(uploadPath)) {
-            fs.mkdirSync(uploadPath, { recursive: true });
-        }
-    }
+  //  if (targetFolder !== 'Geral') {
+    //    uploadPath = path.join(UPLOAD_DIR, targetFolder);
+     //   if (!fs.existsSync(uploadPath)) {
+      //      fs.mkdirSync(uploadPath, { recursive: true });
+     //   }
+   // }
 
 
    const ext = path.extname(uploadedFile.name).toLowerCase() || '.bin';
