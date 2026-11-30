@@ -81,8 +81,13 @@ app.post('/upload', (req, res) => {
     }
 
 
-    const safeName = path.basename(uploadedFile.name).replace(/[^\w.\- ()]/g, '_');
-    const filePath = path.join(uploadPath, safeName);
+   const ext = path.extname(uploadedFile.name).toLowerCase() || '.bin';
+const base = path.basename(uploadedFile.name, path.extname(uploadedFile.name))
+    .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-zA-Z0-9._-]/g, '_')
+    .replace(/_+/g, '_');
+const safeName = `${base || 'arquivo'}${ext}`;
+const filePath = path.join(uploadPath, safeName);
 
     uploadedFile.mv(filePath, function(err) {
         if (err) return res.status(500).send(err);
