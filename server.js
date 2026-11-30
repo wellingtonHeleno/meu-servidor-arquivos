@@ -80,7 +80,9 @@ app.post('/upload', (req, res) => {
         }
     }
 
-    let filePath = path.join(uploadPath, uploadedFile.name);
+
+    const safeName = path.basename(uploadedFile.name).replace(/[^\w.\- ()]/g, '_');
+    const filePath = path.join(uploadPath, safeName);
 
     uploadedFile.mv(filePath, function(err) {
         if (err) return res.status(500).send(err);
