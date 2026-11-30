@@ -7,7 +7,11 @@ const app = express();
 const PORT = 3000;
 const UPLOAD_DIR = path.join(__dirname, 'uploads');
 
-app.use(fileUpload());
+
+app.use(fileUpload({
+    limits: { fileSize: 10 * 1024 * 1024 * 1024 },
+    abortOnLimit: true
+}));
 app.use(express.static('public'));
 app.use('/files', express.static(UPLOAD_DIR));
 
@@ -84,6 +88,6 @@ app.post('/upload', (req, res) => {
     });
 });
 
-app.listen(PORT, () => {
-    console.log(`Servidor rodando em http://localhost:${PORT}`);
+app.listen(PORT, '0.0.0.0', () => {
+    console.log(`Servidor de arquivos rodando em http://0.0.0.0:${PORT}`);
 });
