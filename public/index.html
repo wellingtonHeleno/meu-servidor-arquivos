@@ -134,10 +134,7 @@
                // Caminho relativo para funcionar dentro de /arquivos/
                 const encodedFile = encodeURIComponent(file);
                 const encodedFolder = encodeURIComponent(currentFolder);
-                const downloadPath = currentFolder === 'Geral'
-                    ? `files/${encodedFile}`
-                    : `files/${encodedFolder}/${encodedFile}`;
-
+                const downloadPath = `files/${encodedFolder}/${encodedFile}`;
                 const div = document.createElement('div');
                 div.className = "flex items-center justify-between py-3 hover:bg-slate-50 px-3 rounded-lg transition";
                 div.innerHTML = `
